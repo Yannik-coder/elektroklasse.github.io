@@ -3138,7 +3138,7 @@
           thema2: { type:'text', prompt:'Forme die Gleichung U = R · I nach I um und erkläre kurz, was du umstellst.', keywords:['i', 'u/r'], solution:'I = U / R. Beide Seiten werden durch R geteilt.' },
           m2_leiter: { type:'calc', prompt:'Kupfer (κ = 56), l = 30 m, A = 1,5 mm². Berechne den Leiterwiderstand für Hin- und Rückleiter: R = 2·l / (κ·A).', answer:0.714, tolerance:.03, solution:'R = 2 · 30 / (56 · 1,5) = 0,714 Ω' },
           m2_spannung: { type:'calc', prompt:'I = 6 A und R = 0,85 Ω. Berechne den Spannungsverlust ΔU.', answer:5.1, tolerance:.08, solution:'ΔU = R · I = 0,85 Ω · 6 A = 5,1 V' },
-          m2_install: { type:'draw', prompt:'Zeichne eine Wechselschaltung für eine Lampe. Wähle danach die passende Aussage.', choices:['Eine Lampe wird von zwei Stellen geschaltet.','Zwei Lampen werden von einer Stelle geschaltet.','Eine Steckdose wird abgesichert.'], answer:0, solution:'Bei der Wechselschaltung schalten zwei Wechselschalter eine Lampe von zwei Stellen.' },
+          m2_install: { type:'circuit', prompt:'Installationszeichnung: Wähle die passenden Schalter, setze sie in die Plätze und verdrahte die Anschlüsse mit den richtigen Aderfarben.', solution:'Außenleiter L zuerst zum Schalter, Schalt-/Korrespondenzadern zwischen den Schaltern bzw. zur Leuchte, Neutralleiter N direkt zur Leuchte.' },
           f_spannung: { type:'calc', prompt:'Durch einen Leiter fließen 2 A für 4 s. Berechne die Ladung Q.', answer:8, solution:'Q = I · t = 2 A · 4 s = 8 C' },
           f_ohm: { type:'text', prompt:'Erkläre kurz das Ohmsche Gesetz und nenne die Formel.', keywords:['u', 'r', 'i'], solution:'Die Spannung U ist das Produkt aus Widerstand R und Stromstärke I: U = R · I.' },
           f_reihe: { type:'calc', prompt:'In einer Reihenschaltung liegen 12 Ω, 18 Ω und 10 Ω. Berechne den Gesamtwiderstand.', answer:40, solution:'Rges = 12 Ω + 18 Ω + 10 Ω = 40 Ω' },
@@ -3150,6 +3150,7 @@
           s_poti: { type:'calc', prompt:'Ein Potentiometer teilt 12 V. Der Schleifer steht bei 75 % der Gesamtspannung. Berechne U₂.', answer:9, solution:'U₂ = 0,75 · 12 V = 9 V' }
         };
         let activeExam = [], examSeconds = 0, examTimerId = null, examSelections = {};
+        let examCircuit = { task:null, placed:{1:null,2:null}, wires:[], selectedPin:null, selectedSwitch:'ausschalter', wireType:'L' };
 
         function renderExamTopicPicker() {
           document.getElementById('exam-topic-picker').innerHTML = examTopics.map(([id, label]) => `<label class="topic-option"><input type="checkbox" value="${id}" checked> ${label}</label>`).join('');
@@ -3158,7 +3159,7 @@
           const ids = [...document.querySelectorAll('#exam-topic-picker input:checked')].map(el => el.value);
           if (!ids.length) { alert('Bitte wähle mindestens ein Thema aus.'); return; }
           const minutes = Math.max(5, Math.min(180, Number(document.getElementById('exam-minutes').value) || 45));
-          activeExam = ids.map(id => ({ id, ...examBank[id] }));
+          activeExam = ids.map(id => id === 'm2_install' ? ({ id, ...examBank[id], circuit: circuitTasks[Math.floor(Math.random() * circuitTasks.length)] }) : ({ id, ...examBank[id] }));
           examSelections = {}; examSeconds = minutes * 60;
           document.getElementById('exam-setup').classList.add('hidden');
           document.getElementById('exam-results').classList.add('hidden');
@@ -3169,33 +3170,59 @@
         }
         function renderExamTasks() {
           document.getElementById('exam-tasks').innerHTML = activeExam.map((task, i) => {
-            const kind = task.type === 'calc' ? 'Rechnen' : task.type === 'text' ? 'Erklären' : task.type === 'draw' ? 'Zeichnen' : 'Auswählen';
+            const kind = task.type === 'calc' ? 'Rechnen' : task.type === 'text' ? 'Erklären' : task.type === 'circuit' ? 'Installationszeichnung' : 'Auswählen';
             let control = '';
             if (task.type === 'calc') control = `<input class="exam-answer" id="exam-answer-${i}" type="number" step="any" placeholder="Ergebnis eingeben …">`;
             if (task.type === 'text') control = `<textarea class="exam-answer" id="exam-answer-${i}" placeholder="Erklärung schreiben …"></textarea>`;
-            if (task.type === 'choice' || task.type === 'draw') control = `${task.type === 'draw' ? `<canvas class="drawing-board" id="exam-canvas-${i}" aria-label="Zeichenfläche"></canvas><div class="drawing-tools"><span>Skizze mit Maus oder Finger zeichnen</span><button class="btn btn-secondary" type="button" onclick="clearDrawing(${i})">Skizze löschen</button></div>` : ''}<div class="exam-choices">${task.choices.map((choice, n) => `<button type="button" class="choice-btn" data-task="${i}" data-choice="${n}" onclick="selectExamChoice(${i}, ${n})">${choice}</button>`).join('')}</div>`;
+            if (task.type === 'choice') control = `<div class="exam-choices">${task.choices.map((choice, n) => `<button type="button" class="choice-btn" data-task="${i}" data-choice="${n}" onclick="selectExamChoice(${i}, ${n})">${choice}</button>`).join('')}</div>`;
+            if (task.type === 'circuit') control = `<p><strong>${task.circuit.title}</strong></p><div class="switch-palette" id="exam-switch-palette"><div class="switch-drag-btn selected" data-switch="ausschalter" onclick="examSelectSwitch('ausschalter')"><i class="fa-solid fa-toggle-off"></i> Ausschalter</div><div class="switch-drag-btn" data-switch="serienschalter" onclick="examSelectSwitch('serienschalter')"><i class="fa-solid fa-toggle-on"></i> Serienschalter</div><div class="switch-drag-btn" data-switch="wechselschalter" onclick="examSelectSwitch('wechselschalter')"><i class="fa-solid fa-right-left"></i> Wechselschalter</div></div><div class="wire-color-palette"><button type="button" class="wire-color-btn active" data-wire="L" onclick="examSelectWire('L')"><span class="color-dot" style="background:#92400e"></span>L</button><button type="button" class="wire-color-btn" data-wire="S" onclick="examSelectWire('S')"><span class="color-dot" style="background:#7c3aed"></span>Schalt-/Korrespondenzader</button><button type="button" class="wire-color-btn" data-wire="N" onclick="examSelectWire('N')"><span class="color-dot" style="background:#2563eb"></span>N</button></div><svg id="exam-circuit-svg" width="100%" height="310" viewBox="0 0 640 310" style="max-width:640px"></svg><div class="drawing-tools"><span>Schalter auswählen → Platz anklicken. Aderfarbe wählen → zwei Anschlüsse anklicken.</span><button class="btn btn-secondary" type="button" onclick="examClearCircuit()">Zeichnung löschen</button></div>`;
             return `<article class="exam-task"><div class="exam-task-head"><h3>${i + 1}. ${examTopics.find(t => t[0] === task.id)[1]}</h3><span class="task-tag">${kind}</span></div><p>${task.prompt}</p>${control}</article>`;
           }).join('');
-          activeExam.forEach((task, i) => { if (task.type === 'draw') setupDrawing(i); });
+          const circuitIndex = activeExam.findIndex(task => task.type === 'circuit');
+          if (circuitIndex !== -1) { examCircuit = { task:activeExam[circuitIndex].circuit, placed:{1:null,2:null}, wires:[], selectedPin:null, selectedSwitch:'ausschalter', wireType:'L' }; renderExamCircuit(); }
         }
         function selectExamChoice(taskIndex, choiceIndex) {
           examSelections[taskIndex] = choiceIndex;
           document.querySelectorAll(`[data-task="${taskIndex}"]`).forEach(btn => btn.classList.toggle('selected', Number(btn.dataset.choice) === choiceIndex));
         }
-        function setupDrawing(index) {
-          const canvas = document.getElementById('exam-canvas-' + index), ctx = canvas.getContext('2d');
-          const fit = () => { const r = canvas.getBoundingClientRect(); canvas.width = r.width * devicePixelRatio; canvas.height = r.height * devicePixelRatio; ctx.scale(devicePixelRatio, devicePixelRatio); ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.strokeStyle = '#2563eb'; };
-          fit(); let down = false;
-          const pos = e => { const r = canvas.getBoundingClientRect(), p = e.touches ? e.touches[0] : e; return {x:p.clientX-r.left,y:p.clientY-r.top}; };
-          const begin = e => { down = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x,p.y); e.preventDefault(); };
-          const move = e => { if (!down) return; const p = pos(e); ctx.lineTo(p.x,p.y); ctx.stroke(); e.preventDefault(); };
-          ['pointerdown'].forEach(ev => canvas.addEventListener(ev, begin)); ['pointermove'].forEach(ev => canvas.addEventListener(ev, move)); ['pointerup','pointerleave'].forEach(ev => canvas.addEventListener(ev, () => down = false));
+        function examSelectSwitch(type) {
+          examCircuit.selectedSwitch = type;
+          document.querySelectorAll('#exam-switch-palette .switch-drag-btn').forEach(el => el.classList.toggle('selected', el.dataset.switch === type));
         }
-        function clearDrawing(index) { const c = document.getElementById('exam-canvas-' + index), x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height); }
+        function examSelectWire(type) {
+          examCircuit.wireType = type;
+          document.querySelectorAll('.wire-color-btn[data-wire]').forEach(el => el.classList.toggle('active', el.dataset.wire === type));
+        }
+        function examCircuitPins() {
+          const c = examCircuit, pins = [{id:'L',x:48,y:96,label:'L'}, {id:'N',x:48,y:272,label:'N'}];
+          c.task.lamps.forEach(lp => { pins.push({id:lp.name+'_top',x:lp.cx-32,y:lp.cy,label:lp.name+' (1)'}, {id:lp.name+'_bot',x:lp.cx,y:lp.cy+32,label:lp.name+' (2)'}); });
+          [1,2].forEach(n => { const sw=c.placed[n], z=slotZones[n], p='S'+n; if(sw==='ausschalter') pins.push({id:p+'_in',x:z.x,y:z.y+64,label:'Ein'},{id:p+'_out1',x:z.x+z.w,y:z.y+64,label:'Aus'}); if(sw==='serienschalter') pins.push({id:p+'_in',x:z.x,y:z.y+64,label:'L'},{id:p+'_out1',x:z.x+z.w,y:z.y+32,label:'Aus 1'},{id:p+'_out2',x:z.x+z.w,y:z.y+80,label:'Aus 2'}); if(sw==='wechselschalter') { if(n===1) pins.push({id:'S1_in',x:z.x,y:z.y+64,label:'P'},{id:'S1_k1',x:z.x+z.w,y:z.y+32,label:'1'},{id:'S1_k2',x:z.x+z.w,y:z.y+80,label:'2'}); else pins.push({id:'S2_k1',x:z.x,y:z.y+32,label:'1'},{id:'S2_k2',x:z.x,y:z.y+80,label:'2'},{id:'S2_out',x:z.x+z.w,y:z.y+64,label:'P'}); } });
+          return pins;
+        }
+        function examPlaceSwitch(slot) {
+          const c=examCircuit; c.placed[slot] = c.placed[slot] === c.selectedSwitch ? null : c.selectedSwitch;
+          const ids=new Set(examCircuitPins().map(p=>p.id)); c.wires=c.wires.filter(w=>ids.has(w.a)&&ids.has(w.b)); c.selectedPin=null; renderExamCircuit();
+        }
+        function examPinClick(id) {
+          const c=examCircuit; if(!c.selectedPin) { c.selectedPin=id; renderExamCircuit(); return; } if(c.selectedPin===id) {c.selectedPin=null; renderExamCircuit(); return;}
+          const found=c.wires.find(w=>(w.a===c.selectedPin&&w.b===id)||(w.a===id&&w.b===c.selectedPin)); if(found) found.type=c.wireType; else c.wires.push({a:c.selectedPin,b:id,type:c.wireType}); c.selectedPin=null; renderExamCircuit();
+        }
+        function examRemoveWire(index) { examCircuit.wires.splice(index,1); renderExamCircuit(); }
+        function examClearCircuit() { examCircuit.placed={1:null,2:null}; examCircuit.wires=[]; examCircuit.selectedPin=null; renderExamCircuit(); }
+        function renderExamCircuit() {
+          const svg=document.getElementById('exam-circuit-svg'); if(!svg || !examCircuit.task) return; const c=examCircuit, pins=examCircuitPins();
+          let html='<rect x="8" y="8" width="624" height="294" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>';
+          [1,2].forEach(n=>{const z=slotZones[n], sw=c.placed[n]; if(!sw) html+=`<rect class="slot-zone" x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="10" fill="#fff" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4" onclick="examPlaceSwitch(${n})"/><text x="${z.x+z.w/2}" y="${z.y+z.h/2-4}" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748b">${z.label}</text><text x="${z.x+z.w/2}" y="${z.y+z.h/2+12}" text-anchor="middle" font-size="9.5" fill="#94a3b8">Schalter ablegen</text>`; else { let label=sw==='ausschalter'?'Ausschalter':sw==='serienschalter'?'Serienschalter':'Wechselschalter'; html+=`<rect class="slot-zone" x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="10" fill="#fff" stroke="#059669" stroke-width="2" onclick="examPlaceSwitch(${n})"/><text x="${z.x+z.w/2}" y="${z.y+32}" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">${label}</text><path d="M ${z.x+28} ${z.y+70} L ${z.x+94} ${z.y+48}" stroke="#1e293b" stroke-width="2.6" fill="none"/><circle cx="${z.x+28}" cy="${z.y+70}" r="4" fill="#1e293b"/><circle cx="${z.x+100}" cy="${z.y+70}" r="4" fill="#1e293b"/>`; } });
+          c.task.lamps.forEach(lp=>{html+=`<circle cx="${lp.cx}" cy="${lp.cy}" r="20" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.2"/><line x1="${lp.cx-13}" y1="${lp.cy-13}" x2="${lp.cx+13}" y2="${lp.cy+13}" stroke="#ca8a04" stroke-width="2"/><line x1="${lp.cx+13}" y1="${lp.cy-13}" x2="${lp.cx-13}" y2="${lp.cy+13}" stroke="#ca8a04" stroke-width="2"/><text x="${lp.cx}" y="${lp.cy-26}" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">${lp.name}</text>`;});
+          c.wires.forEach((w,i)=>{const a=pins.find(p=>p.id===w.a),b=pins.find(p=>p.id===w.b);if(a&&b){const midX=Math.round((a.x+b.x)/2);html+=`<polyline points="${a.x},${a.y} ${midX},${a.y} ${midX},${b.y} ${b.x},${b.y}" fill="none" stroke="transparent" stroke-width="14" onclick="examRemoveWire(${i})"/><polyline points="${a.x},${a.y} ${midX},${a.y} ${midX},${b.y} ${b.x},${b.y}" fill="none" stroke="${wireColorMap[w.type]}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" onclick="examRemoveWire(${i})"/>`;}});
+          pins.forEach(p=>{const sel=c.selectedPin===p.id,ly=p.id==='N'?p.y+20:p.y-11;html+=`<circle class="pin-node" cx="${p.x}" cy="${p.y}" r="${sel?8:6.5}" fill="${sel?'#22c55e':'#fff'}" stroke="${sel?'#15803d':'#1e293b'}" stroke-width="2.5" onclick="examPinClick('${p.id}')"/><text x="${p.x}" y="${ly}" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#334155">${p.label}</text>`;});
+          svg.innerHTML=html;
+        }
         function updateExamTimer() { const m = Math.floor(Math.max(0, examSeconds) / 60), s = Math.max(0, examSeconds) % 60; document.getElementById('exam-timer').textContent = `${m}:${String(s).padStart(2, '0')}`; }
         function gradeExamAnswer(task, i) {
           if (task.type === 'calc') { const v = Number(document.getElementById('exam-answer-' + i).value); return { ok: Number.isFinite(v) && Math.abs(v-task.answer) <= (task.tolerance || .001), given: Number.isFinite(v) ? v : 'keine Angabe' }; }
-          if (task.type === 'choice' || task.type === 'draw') return { ok: examSelections[i] === task.answer, given: examSelections[i] === undefined ? 'keine Auswahl' : task.choices[examSelections[i]] };
+          if (task.type === 'choice') return { ok: examSelections[i] === task.answer, given: examSelections[i] === undefined ? 'keine Auswahl' : task.choices[examSelections[i]] };
+          if (task.type === 'circuit') { const c = examCircuit, req = c.task.required; const slotsOk = c.placed[1] === c.task.expectedSlots[1] && c.placed[2] === c.task.expectedSlots[2]; const wiresOk = c.wires.length === req.length && req.every(r => c.wires.some(w => ((w.a === r.a && w.b === r.b) || (w.a === r.b && w.b === r.a)) && w.type === r.type)); return { ok: slotsOk && wiresOk, given: slotsOk ? (wiresOk ? 'vollständig richtig' : 'Verdrahtung oder Aderfarben fehlerhaft') : 'Schalterauswahl fehlerhaft' }; }
           const v = document.getElementById('exam-answer-' + i).value.toLowerCase().replace(/\s/g, ''); return { ok: task.keywords.every(k => v.includes(k)), given: v ? 'Text abgegeben' : 'keine Erklärung' };
         }
         function finishExam(timedOut) {
