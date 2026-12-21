@@ -1,4 +1,3 @@
-Yannik Ebel
 <!DOCTYPE html>
 <html lang="de">
 
@@ -456,11 +455,12 @@ Yannik Ebel
     }
 
     .sub-block {
-      background: #f8fafc;
-      border-left: 4px solid var(--accent-blue);
-      padding: 14px 16px;
-      border-radius: 0 12px 12px 0;
-      margin-bottom: 14px;
+      background: transparent;
+      border-left: 0;
+      border-top: 1px solid var(--border-color);
+      padding: 16px 0 2px;
+      border-radius: 0;
+      margin: 16px 0 0;
     }
 
     .sub-block h3 {
@@ -475,6 +475,51 @@ Yannik Ebel
       font-size: 0.95rem;
       margin-bottom: 0;
     }
+
+    /* Weniger Karten in den Erklärungen: nur Übungen und Visualisierungen heben sich ab. */
+    .explanation > .sub-block:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+
+    .main-nav { display: flex; gap: 6px; padding: 4px; background: #f1f5f9; border-radius: 12px; }
+    .nav-tab { border: 0; background: transparent; color: var(--text-muted); font: 600 0.88rem 'Inter', sans-serif; padding: 8px 12px; border-radius: 9px; cursor: pointer; transition: .2s; }
+    .nav-tab:hover { color: var(--accent-blue); }
+    .nav-tab.active { background: white; color: var(--accent-blue); box-shadow: 0 2px 7px rgba(15, 23, 42, .09); }
+
+    .exam-hero { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 20px; }
+    .exam-hero h1 { font-family: 'Outfit', sans-serif; font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -.8px; }
+    .exam-hero p { color: var(--text-muted); }
+    .exam-config { display: grid; grid-template-columns: 1fr 180px; gap: 18px; align-items: start; }
+    .topic-picker { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 9px; margin-top: 14px; }
+    .topic-option { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 11px; background: #f8fafc; cursor: pointer; color: #334155; font-size: .9rem; }
+    .topic-option:hover { border-color: #93c5fd; background: #eff6ff; }
+    .topic-option input { accent-color: var(--accent-blue); width: 16px; height: 16px; }
+    .timer-setting label { display: block; font-weight: 700; margin-bottom: 9px; }
+    .timer-setting input { width: 100%; }
+    .exam-note { font-size: .84rem; color: var(--text-muted); margin-top: 9px; }
+    .exam-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 13px 16px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 16px; }
+    .exam-timer { color: var(--accent-blue); font: 700 1.15rem 'Outfit', sans-serif; font-variant-numeric: tabular-nums; }
+    .exam-task { border: 1px solid var(--border-color); border-radius: 18px; padding: 22px; margin-bottom: 14px; background: #fff; }
+    .exam-task-head { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 10px; }
+    .exam-task h3 { font: 700 1.05rem 'Outfit', sans-serif; }
+    .task-tag { font-size: .76rem; color: var(--accent-blue); background: #eff6ff; padding: 4px 8px; border-radius: 99px; white-space: nowrap; }
+    .exam-task p { color: #475569; margin-bottom: 12px; }
+    .exam-answer { width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; font: inherit; color: var(--text-main); }
+    textarea.exam-answer { min-height: 92px; resize: vertical; }
+    .exam-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+    .choice-btn { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; border-radius: 9px; padding: 8px 11px; cursor: pointer; font: inherit; }
+    .choice-btn.selected { background: #dbeafe; border-color: var(--accent-blue); color: #1d4ed8; font-weight: 600; }
+    .drawing-board { width: 100%; height: 180px; border: 2px dashed #93c5fd; background: #f8fbff; border-radius: 12px; touch-action: none; cursor: crosshair; }
+    .drawing-tools { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 8px; color: var(--text-muted); font-size: .82rem; }
+    .result-sheet { background: #fff; border: 1px solid var(--border-color); border-radius: var(--radius-main); padding: 26px; box-shadow: var(--shadow); }
+    .result-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; }
+    .metric { background: #f8fafc; padding: 15px; border-radius: 14px; text-align: center; }
+    .metric strong { display: block; font: 700 1.5rem 'Outfit', sans-serif; color: var(--accent-blue); }
+    .metric span { color: var(--text-muted); font-size: .84rem; }
+    .result-details { margin: 20px 0; }
+    .result-row { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: .92rem; }
+    .result-row .ok { color: #059669; font-weight: 700; } .result-row .bad { color: #dc2626; font-weight: 700; }
+    .study-list { background: #fffbeb; border: 1px solid #fde68a; padding: 16px; border-radius: 14px; color: #78350f; }
+    .study-list ul { margin: 7px 0 0 19px; }
+    .hidden { display: none !important; }
 
     .visual-box {
       background: #f8fafc;
@@ -699,6 +744,10 @@ Yannik Ebel
         margin-top: 100px;
         padding: 0 10px;
       }
+      .exam-config { grid-template-columns: 1fr; }
+      .exam-hero { align-items: flex-start; flex-direction: column; }
+      .result-summary { grid-template-columns: 1fr; }
+      .main-nav { width: 100%; justify-content: center; }
 
       .topic-card {
         padding: 20px 15px;
@@ -724,6 +773,10 @@ Yannik Ebel
 
   <header>
     <div onclick="showPage('home')" class="logo">ELEKTRO<span>.KLASSE</span></div>
+    <nav class="main-nav" aria-label="Hauptnavigation">
+      <button class="nav-tab active" data-page="home" onclick="showPage('home')"><i class="fa-solid fa-graduation-cap"></i> Lernen</button>
+      <button class="nav-tab" data-page="probeklausur" onclick="showPage('probeklausur')"><i class="fa-solid fa-clipboard-check"></i> Probeklausur</button>
+    </nav>
   </header>
 
   <div class="container">
@@ -898,6 +951,44 @@ Yannik Ebel
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- PROBEKLAUSUR -->
+    <div id="page-probeklausur" class="page-section">
+      <div id="exam-setup">
+        <div class="exam-hero">
+          <div>
+            <h1>Deine <span style="color:var(--accent-blue)">Probeklausur</span></h1>
+            <p>Stelle sie wie eine echte Klassenarbeit zusammen – mit Rechnen, Erklären und Zeichnen.</p>
+          </div>
+        </div>
+        <div class="info-box">
+          <h2><i class="fa-solid fa-list-check"></i> Themen auswählen</h2>
+          <p style="color:var(--text-muted)">Wähle mindestens ein Thema aus. Die Aufgaben werden passend dazu gemischt.</p>
+          <div class="exam-config">
+            <div class="topic-picker" id="exam-topic-picker"></div>
+            <div class="timer-setting">
+              <label for="exam-minutes"><i class="fa-regular fa-clock"></i> Arbeitszeit</label>
+              <input class="exam-answer" id="exam-minutes" type="number" min="5" max="180" value="45">
+              <p class="exam-note">Minuten · Standard: 45</p>
+            </div>
+          </div>
+          <div style="margin-top:20px"><button class="btn" onclick="startExam()"><i class="fa-solid fa-play"></i> Probeklausur starten</button></div>
+          <p class="exam-note">Hinweis: Bei Zeichenaufgaben wird deine Skizze gespeichert; die Auswahl darunter fließt in die automatische Korrektur ein.</p>
+        </div>
+      </div>
+
+      <div id="exam-running" class="hidden">
+        <div class="exam-toolbar">
+          <div><strong id="exam-progress">0 Aufgaben</strong><div class="exam-note">Arbeite in deinem Tempo und gib am Ende ab.</div></div>
+          <div class="exam-timer"><i class="fa-regular fa-clock"></i> <span id="exam-timer">45:00</span></div>
+        </div>
+        <div id="exam-tasks"></div>
+        <button class="btn" onclick="finishExam(false)"><i class="fa-solid fa-paper-plane"></i> Klausur abgeben &amp; korrigieren</button>
+        <button class="btn btn-secondary" onclick="cancelExam()">Abbrechen</button>
+      </div>
+
+      <div id="exam-results" class="hidden"></div>
     </div>
 
     <!-- THEMA 1 -->
@@ -2532,6 +2623,7 @@ Yannik Ebel
         function showPage(pageId) {
             document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active-page'));
             document.getElementById('page-' + pageId).classList.add('active-page');
+            document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.toggle('active', tab.dataset.page === pageId || (tab.dataset.page === 'home' && pageId !== 'probeklausur')));
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -3030,11 +3122,100 @@ Yannik Ebel
         function generateTaskS4() { dataS4.answer = 9; document.getElementById('qs4-text').innerText = "U2 in V:"; }
         function checkTaskS4() { const v = parseFloat(document.getElementById('qs4-input').value); document.getElementById('qs4-feedback').innerText = v===dataS4.answer ? "🎉 Richtig!" : `❌ ${dataS4.answer}`; }
 
+        // =========================================================
+        // PROBEKLAUSUR
+        // =========================================================
+        const examTopics = [
+          ['thema1', 'Zehnerpotenzen'], ['thema2', 'Formeln umformen'],
+          ['m2_leiter', 'Leiterwiderstand'], ['m2_spannung', 'Spannungsverlust'], ['m2_install', 'Installationsschaltungen'],
+          ['f_spannung', 'Elektrische Spannung'], ['f_ohm', 'Ohmsches Gesetz'], ['f_reihe', 'Reihenschaltung'],
+          ['f_parallel', 'Parallelschaltung'], ['f_gemischt', 'Gemischtschaltung'],
+          ['s_messen', 'Spannung & Stromstärke messen'], ['s_skala', 'Analoge Skala ablesen'],
+          ['s_bauteile', 'Bauteile & Symbole'], ['s_poti', 'Potentiometer']
+        ];
+        const examBank = {
+          thema1: { type:'calc', prompt:'Berechne: 10⁴ · 10²', answer:1000000, solution:'10⁴ · 10² = 10⁶ = 1.000.000' },
+          thema2: { type:'text', prompt:'Forme die Gleichung U = R · I nach I um und erkläre kurz, was du umstellst.', keywords:['i', 'u/r'], solution:'I = U / R. Beide Seiten werden durch R geteilt.' },
+          m2_leiter: { type:'calc', prompt:'Kupfer (κ = 56), l = 30 m, A = 1,5 mm². Berechne den Leiterwiderstand für Hin- und Rückleiter: R = 2·l / (κ·A).', answer:0.714, tolerance:.03, solution:'R = 2 · 30 / (56 · 1,5) = 0,714 Ω' },
+          m2_spannung: { type:'calc', prompt:'I = 6 A und R = 0,85 Ω. Berechne den Spannungsverlust ΔU.', answer:5.1, tolerance:.08, solution:'ΔU = R · I = 0,85 Ω · 6 A = 5,1 V' },
+          m2_install: { type:'draw', prompt:'Zeichne eine Wechselschaltung für eine Lampe. Wähle danach die passende Aussage.', choices:['Eine Lampe wird von zwei Stellen geschaltet.','Zwei Lampen werden von einer Stelle geschaltet.','Eine Steckdose wird abgesichert.'], answer:0, solution:'Bei der Wechselschaltung schalten zwei Wechselschalter eine Lampe von zwei Stellen.' },
+          f_spannung: { type:'calc', prompt:'Durch einen Leiter fließen 2 A für 4 s. Berechne die Ladung Q.', answer:8, solution:'Q = I · t = 2 A · 4 s = 8 C' },
+          f_ohm: { type:'text', prompt:'Erkläre kurz das Ohmsche Gesetz und nenne die Formel.', keywords:['u', 'r', 'i'], solution:'Die Spannung U ist das Produkt aus Widerstand R und Stromstärke I: U = R · I.' },
+          f_reihe: { type:'calc', prompt:'In einer Reihenschaltung liegen 12 Ω, 18 Ω und 10 Ω. Berechne den Gesamtwiderstand.', answer:40, solution:'Rges = 12 Ω + 18 Ω + 10 Ω = 40 Ω' },
+          f_parallel: { type:'calc', prompt:'Zwei Widerstände mit je 10 Ω sind parallel geschaltet. Berechne Rges.', answer:5, solution:'1/Rges = 1/10 + 1/10; daher Rges = 5 Ω' },
+          f_gemischt: { type:'calc', prompt:'R1 = 10 Ω liegt in Reihe mit einer Parallelschaltung aus R2 = 10 Ω und R3 = 10 Ω. Berechne Rges.', answer:15, solution:'R2 || R3 = 5 Ω, dann 10 Ω + 5 Ω = 15 Ω' },
+          s_messen: { type:'choice', prompt:'Wie wird ein Voltmeter angeschlossen?', choices:['Parallel zum Bauteil','In Reihe zum Bauteil','Direkt an den Schutzleiter'], answer:0, solution:'Ein Voltmeter wird parallel zum Bauteil angeschlossen.' },
+          s_skala: { type:'calc', prompt:'Ein Messgerät hat den Bereich 0–30 V. Der Zeiger steht bei 18 von 30 Skalenteilen. Wie viel Volt zeigt es an?', answer:18, solution:'18 von 30 Skalenteilen entsprechen 18 V im 30-V-Bereich.' },
+          s_bauteile: { type:'choice', prompt:'Welche Buchse eines Multimeters wird normalerweise für die schwarze Messleitung verwendet?', choices:['COM','VΩ','10A'], answer:0, solution:'Die schwarze Messleitung kommt in die COM-Buchse.' },
+          s_poti: { type:'calc', prompt:'Ein Potentiometer teilt 12 V. Der Schleifer steht bei 75 % der Gesamtspannung. Berechne U₂.', answer:9, solution:'U₂ = 0,75 · 12 V = 9 V' }
+        };
+        let activeExam = [], examSeconds = 0, examTimerId = null, examSelections = {};
+
+        function renderExamTopicPicker() {
+          document.getElementById('exam-topic-picker').innerHTML = examTopics.map(([id, label]) => `<label class="topic-option"><input type="checkbox" value="${id}" checked> ${label}</label>`).join('');
+        }
+        function startExam() {
+          const ids = [...document.querySelectorAll('#exam-topic-picker input:checked')].map(el => el.value);
+          if (!ids.length) { alert('Bitte wähle mindestens ein Thema aus.'); return; }
+          const minutes = Math.max(5, Math.min(180, Number(document.getElementById('exam-minutes').value) || 45));
+          activeExam = ids.map(id => ({ id, ...examBank[id] }));
+          examSelections = {}; examSeconds = minutes * 60;
+          document.getElementById('exam-setup').classList.add('hidden');
+          document.getElementById('exam-results').classList.add('hidden');
+          document.getElementById('exam-running').classList.remove('hidden');
+          document.getElementById('exam-progress').textContent = activeExam.length + (activeExam.length === 1 ? ' Aufgabe' : ' Aufgaben');
+          renderExamTasks(); updateExamTimer();
+          clearInterval(examTimerId); examTimerId = setInterval(() => { examSeconds--; updateExamTimer(); if (examSeconds <= 0) finishExam(true); }, 1000);
+        }
+        function renderExamTasks() {
+          document.getElementById('exam-tasks').innerHTML = activeExam.map((task, i) => {
+            const kind = task.type === 'calc' ? 'Rechnen' : task.type === 'text' ? 'Erklären' : task.type === 'draw' ? 'Zeichnen' : 'Auswählen';
+            let control = '';
+            if (task.type === 'calc') control = `<input class="exam-answer" id="exam-answer-${i}" type="number" step="any" placeholder="Ergebnis eingeben …">`;
+            if (task.type === 'text') control = `<textarea class="exam-answer" id="exam-answer-${i}" placeholder="Erklärung schreiben …"></textarea>`;
+            if (task.type === 'choice' || task.type === 'draw') control = `${task.type === 'draw' ? `<canvas class="drawing-board" id="exam-canvas-${i}" aria-label="Zeichenfläche"></canvas><div class="drawing-tools"><span>Skizze mit Maus oder Finger zeichnen</span><button class="btn btn-secondary" type="button" onclick="clearDrawing(${i})">Skizze löschen</button></div>` : ''}<div class="exam-choices">${task.choices.map((choice, n) => `<button type="button" class="choice-btn" data-task="${i}" data-choice="${n}" onclick="selectExamChoice(${i}, ${n})">${choice}</button>`).join('')}</div>`;
+            return `<article class="exam-task"><div class="exam-task-head"><h3>${i + 1}. ${examTopics.find(t => t[0] === task.id)[1]}</h3><span class="task-tag">${kind}</span></div><p>${task.prompt}</p>${control}</article>`;
+          }).join('');
+          activeExam.forEach((task, i) => { if (task.type === 'draw') setupDrawing(i); });
+        }
+        function selectExamChoice(taskIndex, choiceIndex) {
+          examSelections[taskIndex] = choiceIndex;
+          document.querySelectorAll(`[data-task="${taskIndex}"]`).forEach(btn => btn.classList.toggle('selected', Number(btn.dataset.choice) === choiceIndex));
+        }
+        function setupDrawing(index) {
+          const canvas = document.getElementById('exam-canvas-' + index), ctx = canvas.getContext('2d');
+          const fit = () => { const r = canvas.getBoundingClientRect(); canvas.width = r.width * devicePixelRatio; canvas.height = r.height * devicePixelRatio; ctx.scale(devicePixelRatio, devicePixelRatio); ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.strokeStyle = '#2563eb'; };
+          fit(); let down = false;
+          const pos = e => { const r = canvas.getBoundingClientRect(), p = e.touches ? e.touches[0] : e; return {x:p.clientX-r.left,y:p.clientY-r.top}; };
+          const begin = e => { down = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x,p.y); e.preventDefault(); };
+          const move = e => { if (!down) return; const p = pos(e); ctx.lineTo(p.x,p.y); ctx.stroke(); e.preventDefault(); };
+          ['pointerdown'].forEach(ev => canvas.addEventListener(ev, begin)); ['pointermove'].forEach(ev => canvas.addEventListener(ev, move)); ['pointerup','pointerleave'].forEach(ev => canvas.addEventListener(ev, () => down = false));
+        }
+        function clearDrawing(index) { const c = document.getElementById('exam-canvas-' + index), x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height); }
+        function updateExamTimer() { const m = Math.floor(Math.max(0, examSeconds) / 60), s = Math.max(0, examSeconds) % 60; document.getElementById('exam-timer').textContent = `${m}:${String(s).padStart(2, '0')}`; }
+        function gradeExamAnswer(task, i) {
+          if (task.type === 'calc') { const v = Number(document.getElementById('exam-answer-' + i).value); return { ok: Number.isFinite(v) && Math.abs(v-task.answer) <= (task.tolerance || .001), given: Number.isFinite(v) ? v : 'keine Angabe' }; }
+          if (task.type === 'choice' || task.type === 'draw') return { ok: examSelections[i] === task.answer, given: examSelections[i] === undefined ? 'keine Auswahl' : task.choices[examSelections[i]] };
+          const v = document.getElementById('exam-answer-' + i).value.toLowerCase().replace(/\s/g, ''); return { ok: task.keywords.every(k => v.includes(k)), given: v ? 'Text abgegeben' : 'keine Erklärung' };
+        }
+        function finishExam(timedOut) {
+          clearInterval(examTimerId); document.getElementById('exam-running').classList.add('hidden');
+          const graded = activeExam.map((task, i) => ({ task, ...gradeExamAnswer(task, i) })), correct = graded.filter(x => x.ok).length;
+          const percent = Math.round(correct / graded.length * 100), grade = percent >= 90 ? 1 : percent >= 80 ? 2 : percent >= 67 ? 3 : percent >= 50 ? 4 : percent >= 30 ? 5 : 6;
+          const weak = [...new Set(graded.filter(x => !x.ok).map(x => examTopics.find(t => t[0] === x.task.id)[1]))];
+          const result = document.getElementById('exam-results'); result.classList.remove('hidden');
+          result.innerHTML = `<div class="result-sheet"><div class="topic-header"><i class="fa-solid fa-clipboard-check"></i><div><h2>Korrekturblatt</h2><p style="color:var(--text-muted);font-size:.9rem">${timedOut ? 'Die Zeit ist abgelaufen – deine Antworten wurden korrigiert.' : 'Deine Probeklausur wurde korrigiert.'}</p></div></div><div class="result-summary"><div class="metric"><strong>${percent}%</strong><span>richtig</span></div><div class="metric"><strong>${100-percent}%</strong><span>falsch</span></div><div class="metric"><strong>${grade}</strong><span>Note</span></div></div><div class="result-details"><h3>Aufgaben im Überblick</h3>${graded.map((item, i) => `<div class="result-row"><span>${i+1}. ${examTopics.find(t=>t[0]===item.task.id)[1]}</span><span class="${item.ok ? 'ok' : 'bad'}">${item.ok ? '✓ richtig' : '✕ falsch'} · ${item.task.solution}</span></div>`).join('')}</div><div class="study-list"><strong><i class="fa-solid fa-lightbulb"></i> Das solltest du noch einmal lernen</strong>${weak.length ? `<ul>${weak.map(t => `<li>${t}</li>`).join('')}</ul>` : '<p style="margin-top:7px">Stark gemacht – bei dieser Auswahl gab es keine Fehler.</p>'}</div><div style="margin-top:20px"><button class="btn" onclick="resetExam()"><i class="fa-solid fa-rotate-right"></i> Neue Probeklausur</button></div></div>`;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function cancelExam() { clearInterval(examTimerId); resetExam(); }
+        function resetExam() { document.getElementById('exam-running').classList.add('hidden'); document.getElementById('exam-results').classList.add('hidden'); document.getElementById('exam-setup').classList.remove('hidden'); }
+
         window.onload = function() {
             generateTask1(); generateTaskPdf(); generateTask2();
             generateTaskM2_1(); generateTaskM2_2(); generateCircuitTask();
             generateTaskF1(); generateTaskF2(); generateTaskF3(); generateTaskF4(); generateTaskF5();
             generateTaskS1(); generateTaskS2(); generateTaskS3(); generateTaskS4();
+            renderExamTopicPicker();
         };
       </script>
 </body>
